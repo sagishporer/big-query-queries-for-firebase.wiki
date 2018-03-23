@@ -1,4 +1,4 @@
-Suggested metric in this video: [Google Developer Day at GDC 2018 Livestream](https://www.youtube.com/watch?v=5wtlj_q3DjE?t=18135), Time: 5:02:39
+Suggested metric in this video: [Google Developer Day at GDC 2018 Livestream](https://www.youtube.com/watch?v=5wtlj_q3DjE?t=18163), Time: 5:02:39
 
 Query:
 ```sql
