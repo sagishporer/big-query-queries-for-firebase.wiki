@@ -29,23 +29,23 @@ FROM
     FROM
       (
       SELECT 
-          user_dim.app_info.app_instance_id as uid, 
-          event_dim.timestamp_micros timestamp_micros,
-          user_dim.first_open_timestamp_micros first_open_timestamp_micros, event_dim.name, 
-          user_dim.app_info.app_version,   
+          user_pseudo_id as uid, 
+          event_timestamp timestamp_micros,
+          user_first_touch_timestamp first_open_timestamp_micros, 
+          event_name, 
+          app_info.version,   
           max(case when event_dim_params.key = 'engagement_time_msec' then event_dim_params.value.int_value end) engagement_time_msec,
-          SUM(case when event_dim.name = 'level_start' AND event_dim_params.key = 'level' then 1 end) count_level_start,
+          SUM(case when event_name = 'level_start' AND event_dim_params.key = 'level' then 1 end) count_level_start,
           SUM(case when event_dim_params.key = 'game_won' then 1 else 0 end) count_games_completed,
           SUM(case when event_dim_params.key = 'game_won' then event_dim_params.value.int_value end) count_games_won
-          FROM `[AppTable].app_events_201710*`,
-          UNNEST(event_dim) as event_dim,
-          UNNEST(event_dim.params) as event_dim_params
+          FROM `analytics_XXXX.events_201812*`,
+          UNNEST(event_params) as event_dim_params
         GROUP BY 
-            user_dim.app_info.app_instance_id, 
-            event_dim.timestamp_micros, 
-            user_dim.first_open_timestamp_micros, 
-            event_dim.name, 
-            user_dim.app_info.app_version
+            user_pseudo_id, 
+            event_timestamp, 
+            user_first_touch_timestamp, 
+            event_name, 
+            app_info.version
       )
     GROUP BY uid, user_age_in_days
     HAVING user_age_in_days = 0
@@ -59,20 +59,20 @@ FROM
     FROM
       (
       SELECT 
-           user_dim.app_info.app_instance_id as uid, 
-           event_dim.timestamp_micros timestamp_micros,
-           user_dim.first_open_timestamp_micros first_open_timestamp_micros, event_dim.name,
-           user_dim.app_info.app_version,
+           user_pseudo_id as uid, 
+           event_timestamp as timestamp_micros,
+           user_first_touch_timestamp first_open_timestamp_micros, 
+           event_name,
+           app_info.version,
            max(case when event_dim_params.key = 'engagement_time_msec' then event_dim_params.value.int_value end) engagement_time_msec
-      FROM `[AppTable].app_events_201710*`,
-          UNNEST(event_dim) as event_dim,
-          UNNEST(event_dim.params) as event_dim_params
+      FROM `analytics_XXXX.events_201812*`,
+          UNNEST(event_params) as event_dim_params
       GROUP BY 
-          user_dim.app_info.app_instance_id, 
-          event_dim.timestamp_micros, 
-          user_dim.first_open_timestamp_micros, 
-          event_dim.name, 
-          user_dim.app_info.app_version
+          user_pseudo_id, 
+          event_timestamp, 
+          user_first_touch_timestamp, 
+          event_name, 
+          app_info.version
       )
     GROUP BY uid, user_age_in_days
     HAVING user_age_in_days = 1
