@@ -10,21 +10,22 @@ SELECT
 FROM
   (
   SELECT 
-      user_dim.app_info.app_instance_id as uid, 
-      event_dim.timestamp_micros timestamp_micros,
-      user_dim.first_open_timestamp_micros first_open_timestamp_micros, event_dim.name, 
-      user_dim.app_info.app_version,   
+      user_pseudo_id as uid, 
+      event_timestamp timestamp_micros,
+      user_first_touch_timestamp first_open_timestamp_micros, 
+      event_name, 
+      app_info.version,   
       max(case when event_dim_params.key = 'engagement_time_msec' then event_dim_params.value.int_value end) engagement_time_msec
-    FROM `[AppTable].app_events_2018*`,
-      UNNEST(event_dim) as event_dim,
-      UNNEST(event_dim.params) as event_dim_params
-    WHERE event_dim.name = "user_engagement"
+    FROM `analytics_XXXX.events_201812*`,
+    UNNEST(event_params) as event_dim_params
+    
+    WHERE event_name = "user_engagement"
     GROUP BY 
-        user_dim.app_info.app_instance_id, 
-        event_dim.timestamp_micros, 
-        user_dim.first_open_timestamp_micros, 
-        event_dim.name, 
-        user_dim.app_info.app_version
+        user_pseudo_id , 
+        event_timestamp, 
+        user_first_touch_timestamp , 
+        event_name, 
+        app_info.version
   )
 GROUP BY user_age_in_days
 HAVING user_age_in_days >= 0 AND user_age_in_days < 100
