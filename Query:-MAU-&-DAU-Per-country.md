@@ -1,18 +1,18 @@
 MAU per country (for specific month)
 
 ```sql
-SELECT user_dim.geo_info.country, COUNT(distinct user_dim.app_info.app_instance_id) users
-FROM `[AppTable].app_events_201710*`
-GROUP BY user_dim.geo_info.country
+SELECT geo.country, COUNT(distinct user_pseudo_id) users
+FROM `analytics_XXXX.events_201812*`
+GROUP BY geo.country
 ORDER BY users DESC
 ```
 
 DAU per country (for specific day)
 
 ```sql
-SELECT user_dim.geo_info.country, COUNT(distinct user_dim.app_info.app_instance_id) users
-FROM `[AppTable].ANDROID.app_events_20171011`
-GROUP BY user_dim.geo_info.country
+SELECT geo.country, COUNT(distinct user_pseudo_id) users
+FROM `analytics_XXXX.events_20181211`
+GROUP BY geo.country
 ORDER BY users DESC
 ```
 
