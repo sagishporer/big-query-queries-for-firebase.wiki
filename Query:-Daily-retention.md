@@ -45,9 +45,9 @@ FROM
     DATE_DIFF(DATE(TIMESTAMP_MICROS(event_timestamp)), DATE(TIMESTAMP_MICROS(user_first_touch_timestamp)), day) AS days_since_install,
     COUNT(DISTINCT user_pseudo_id) AS users
   FROM
-    `analytics_XXXX.events_201812*`
-  WHERE
-    event_name = 'user_engagement'
+    `analytics_XXXX.events_*`
+  WHERE _TABLE_SUFFIX BETWEEN '20181201' AND '20181231' 
+    AND event_name = 'user_engagement'
   GROUP BY
     install_date,
     event_realdate,
