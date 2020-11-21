@@ -1,3 +1,8 @@
+**Definitions:**
+* **D0** - Day of `first_open` event
+* **Retention** - No `remove_app` event for the user
+
+
 ```sql
 SELECT
     event_date,
