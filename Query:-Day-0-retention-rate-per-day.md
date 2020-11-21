@@ -1,3 +1,4 @@
+```sql
 SELECT
     event_date,
     SUM(CASE WHEN event1 IS NULL THEN sequence_count ELSE 0 END) as first_open_without_remove,
@@ -22,3 +23,4 @@ FROM
 )
 GROUP BY event_date
 ORDER BY event_date
+```
