@@ -33,9 +33,10 @@ FROM
     LEAD(event_name, 17) OVER (PARTITION BY user_pseudo_id ORDER BY event_timestamp) as event17,
     LEAD(event_name, 18) OVER (PARTITION BY user_pseudo_id ORDER BY event_timestamp) as event18,
     LEAD(event_name, 19) OVER (PARTITION BY user_pseudo_id ORDER BY event_timestamp) as event19
-  FROM `analytics_XXXX.events_201812*`
-  WHERE
-    event_name not in ('user_engagement', 'firebase_campaign', 'session_start')
+  FROM `analytics_XXXX.events_*`
+  WHERE 
+      _TABLE_SUFFIX BETWEEN '20231201' AND '20240101' 
+  AND event_name not in ('user_engagement', 'firebase_campaign', 'session_start')
   ORDER BY user_pseudo_id, event_timestamp
   )
 WHERE 
