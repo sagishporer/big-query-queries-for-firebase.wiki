@@ -1,4 +1,4 @@
-Calculate user age by date.
+Calculate daily retention by date of install.
 
 Notes: The first day should be ignored as it contains partial data. 
 
