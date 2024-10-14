@@ -1,4 +1,4 @@
-Calculate daily retention. 
+Calculate user age by date.
 
 Notes: The first day should be ignored as it contains partial data. 
 
