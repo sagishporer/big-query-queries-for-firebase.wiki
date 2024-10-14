@@ -47,7 +47,6 @@ FROM
   FROM
     `analytics_XXXX.events_*`
   WHERE _TABLE_SUFFIX BETWEEN '20181201' AND '20181231' 
-    AND event_name = 'user_engagement'
   GROUP BY
     install_date,
     event_realdate,
