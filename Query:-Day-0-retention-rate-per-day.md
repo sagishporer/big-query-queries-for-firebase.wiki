@@ -4,28 +4,30 @@
 
 
 ```sql
-SELECT
-    event_date,
-    SUM(CASE WHEN event1 IS NULL THEN sequence_count ELSE 0 END) as first_open_without_remove,
-    SUM(sequence_count) as sum_first_open,
-    SUM(CASE WHEN event1 IS NULL THEN sequence_count ELSE 0 END)/SUM(sequence_count) as retention_rate_on_first_day  
-FROM
-(
-  SELECT event_date, event0, event1, count(*) as sequence_count
-  FROM
-    (
-    SELECT 
-      event_date,
-      LEAD(event_name, 0) OVER (PARTITION BY event_date, user_pseudo_id ORDER BY event_timestamp) as event0,
-      LEAD(event_name, 1) OVER (PARTITION BY event_date, user_pseudo_id ORDER BY event_timestamp) as event1
-    FROM `analytics_XXXXXXXX.events_*`
-    WHERE _TABLE_SUFFIX BETWEEN '20200920' AND '20201120' 
-    AND event_name in ('first_open','app_remove')
-    )
-  WHERE event0 = 'first_open'
-  AND ((event1 = 'app_remove')OR(event1 IS NULL))
-  GROUP BY event_date, event0, event1
-)
+SELECT 
+  event_date, 
+  SUM(user_first_open) as first_open_events_count, 
+  SUM(user_uninstall) as uninstall_events_count,
+  SUM(user_first_open - user_uninstall) as first_open_without_remove,
+  SUM(user_first_open - user_uninstall)/SUM(user_first_open) retention_rate_on_first_day
+FROM 
+  (
+  SELECT 
+    user_pseudo_id, event_date,
+    MAX(CASE WHEN event_name = 'app_remove' THEN 1 ELSE 0 END) as user_uninstall,
+    MAX(CASE WHEN event_name = 'first_open' THEN 1 ELSE 0 END) as user_first_open
+  FROM 
+  (
+      SELECT user_pseudo_id, event_name, event_date
+      FROM `analytics_xxx.events_*`,
+        UNNEST(event_params) as event_dim_params   
+      WHERE 
+          _TABLE_SUFFIX BETWEEN '20250301' AND '20250324' 
+  )
+  GROUP BY user_pseudo_id, event_date
+  )
+WHERE
+  user_first_open = 1
 GROUP BY event_date
-ORDER BY event_date
+ORDER BY event_date 
 ```
